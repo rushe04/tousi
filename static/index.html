@@ -1,36 +1,76 @@
 <!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>株指標 説明画像メーカー</title>
-  <link rel="stylesheet" href="/styles.css" />
-</head>
-<body>
-  <main class="layout">
-    <aside class="panel">
-      <h1>株指標 説明画像メーカー</h1>
-      <p>日本株の指標を、キャラ付き説明画像に整えます。</p>
-      <form id="form">
-        <label>銘柄コード<input id="symbol" value="7203" inputmode="numeric" required /></label>
-        <fieldset>
-          <legend>指標</legend>
-          <label><input type="checkbox" name="metric" value="price" checked />株価</label>
-          <label><input type="checkbox" name="metric" value="volume" checked />出来高</label>
-          <label><input type="checkbox" name="metric" value="per" checked />PER</label>
-          <label><input type="checkbox" name="metric" value="pbr" checked />PBR</label>
-          <label><input type="checkbox" name="metric" value="roe" checked />ROE</label>
-          <label><input type="checkbox" name="metric" value="eps" />EPS</label>
-          <label><input type="checkbox" name="metric" value="bps" />BPS</label>
-          <label><input type="checkbox" name="metric" value="dividend_yield" />配当利回り</label>
-          <label><input type="checkbox" name="metric" value="revenue_profit_trend" />売上・利益推移</label>
-        </fieldset>
-        <div class="buttons"><button>生成</button><button id="save" type="button" disabled>PNG保存</button></div>
-      </form>
-      <div id="status"></div><div id="env"></div><div id="metrics"></div><div id="sources"></div>
-    </aside>
-    <section class="preview"><canvas id="canvas" width="1024" height="1536"></canvas></section>
-  </main>
-  <script src="/app.js" type="module"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>株指標 説明画像メーカー</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="controls" aria-label="入力">
+          <div class="brand-block">
+            <h1>株指標 説明画像メーカー</h1>
+            <p>日本株の指標を、キャラ付き説明画像に整えます。</p>
+          </div>
+
+          <form id="analysis-form">
+            <label class="field">
+              <span>銘柄コード</span>
+              <input id="symbol" name="symbol" inputmode="numeric" pattern="[0-9]{4,5}" value="7203" required />
+            </label>
+
+            <fieldset class="metric-fieldset">
+              <legend>指標</legend>
+              <label><input type="checkbox" name="metric" value="price" checked />株価</label>
+              <label><input type="checkbox" name="metric" value="volume" checked />出来高</label>
+              <label><input type="checkbox" name="metric" value="per" checked />PER</label>
+              <label><input type="checkbox" name="metric" value="pbr" checked />PBR</label>
+              <label><input type="checkbox" name="metric" value="roe" checked />ROE</label>
+              <label><input type="checkbox" name="metric" value="eps" />EPS</label>
+              <label><input type="checkbox" name="metric" value="bps" />BPS</label>
+              <label><input type="checkbox" name="metric" value="dividend_yield" />配当利回り</label>
+              <label><input type="checkbox" name="metric" value="revenue_profit_trend" />売上・利益推移</label>
+            </fieldset>
+
+            <div class="split-row">
+              <label class="field">
+                <span>説明</span>
+                <select id="length" name="length">
+                  <option value="normal" selected>標準</option>
+                  <option value="short">短め</option>
+                  <option value="detailed">詳しめ</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>口調</span>
+                <select id="tone" name="tone">
+                  <option value="gentle" selected>やさしい</option>
+                  <option value="firm">しっかり</option>
+                  <option value="spicy">辛口</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button type="submit" id="generate">生成</button>
+              <button type="button" id="save" disabled>PNG保存</button>
+            </div>
+          </form>
+
+          <div id="status" class="status" role="status"></div>
+          <div id="api-status" class="api-status"></div>
+          <div id="metrics-output" class="metrics-output"></div>
+          <div id="sources-output" class="sources-output"></div>
+        </aside>
+
+        <section class="preview-area" aria-label="プレビュー">
+          <canvas id="preview" width="1024" height="1536"></canvas>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
 </html>
