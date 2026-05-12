@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>株指標 説明画像メーカー</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <aside class="panel">
+      <h1>株指標 説明画像メーカー</h1>
+      <p>日本株の指標を、キャラ付き説明画像に整えます。</p>
+      <form id="form">
+        <label>銘柄コード<input id="symbol" value="7203" inputmode="numeric" required /></label>
+        <fieldset>
+          <legend>指標</legend>
+          <label><input type="checkbox" name="metric" value="price" checked />株価</label>
+          <label><input type="checkbox" name="metric" value="volume" checked />出来高</label>
+          <label><input type="checkbox" name="metric" value="per" checked />PER</label>
+          <label><input type="checkbox" name="metric" value="pbr" checked />PBR</label>
+          <label><input type="checkbox" name="metric" value="roe" checked />ROE</label>
+          <label><input type="checkbox" name="metric" value="eps" />EPS</label>
+          <label><input type="checkbox" name="metric" value="bps" />BPS</label>
+          <label><input type="checkbox" name="metric" value="dividend_yield" />配当利回り</label>
+          <label><input type="checkbox" name="metric" value="revenue_profit_trend" />売上・利益推移</label>
+        </fieldset>
+        <div class="buttons"><button>生成</button><button id="save" type="button" disabled>PNG保存</button></div>
+      </form>
+      <div id="status"></div><div id="env"></div><div id="metrics"></div><div id="sources"></div>
+    </aside>
+    <section class="preview"><canvas id="canvas" width="1024" height="1536"></canvas></section>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
